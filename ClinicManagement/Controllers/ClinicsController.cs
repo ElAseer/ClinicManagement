@@ -3,7 +3,7 @@ using ClinicManagement.Services.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace ClinicManagement.Contexts
+namespace ClinicManagement.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
