@@ -1,0 +1,31 @@
+$kind: http-request
+name: ""
+url: https://localhost:7298/api/clinics
+method: POST
+body:
+  type: json
+  content: " {\r
+
+    \  \"name\": \"Hamada2\",\r
+
+    \  \"specialty\": \"Heart\",\r
+
+    \  \"location\": \"Maadi\",\r
+
+    \  \"phone\": \"01555889977\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 409", function () {
+          pm.response.to.have.status(409);
+      });
+
+      pm.test("Response body has expected structure", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("title", "Conflict");
+          pm.expect(jsonData).to.have.property("status", 409);
+      });
+    language: text/javascript
+order: 1000

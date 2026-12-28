@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using ClinicManagement.DTOs.Clinic;
 using ClinicManagement.DTOs.Doctors;
+using ClinicManagement.DTOs.Patients;
 using ClinicManagement.Entities;
 
 namespace ClinicManagement.Profiles
@@ -11,6 +12,7 @@ namespace ClinicManagement.Profiles
         {
             Clinic();
             Doctor();
+            Patient();
         }
 
         private void Clinic()
@@ -30,6 +32,14 @@ namespace ClinicManagement.Profiles
 
             CreateMap<CreateDoctorDto, Doctor>();
             CreateMap<UpdateDoctorDto, Doctor>();
+        }
+
+        private void Patient()
+        {
+
+            CreateMap<Patient, PatientDto>();
+            CreateMap<CreatePatientDto, Patient>();
+            CreateMap<UpdatePatientDto, Patient>();
         }
     }
 }
