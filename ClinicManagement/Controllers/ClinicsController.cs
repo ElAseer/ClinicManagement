@@ -6,9 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicManagement.Controllers
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class ClinicsController : ControllerBase
+    public class ClinicsController : ApiBaseController
     {
         private readonly IClinicService _clinicService;
 
@@ -43,11 +41,11 @@ namespace ClinicManagement.Controllers
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<ActionResult<ClinicDto>> Create(CreateClinicDto dto, CancellationToken ct)
         {
-          
-                var clinic = await _clinicService.CreateAsync(dto, ct);
 
-                return CreatedAtAction(nameof(GetById), new { id = clinic.Id }, clinic);
-          
+            var clinic = await _clinicService.CreateAsync(dto, ct);
+
+            return CreatedAtAction(nameof(GetById), new { id = clinic.Id }, clinic);
+
         }
 
         [HttpPut("{id:int}")]
@@ -58,9 +56,9 @@ namespace ClinicManagement.Controllers
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> Update(int id, UpdateClinicDto dto, CancellationToken ct)
         {
-           
-                return await _clinicService.UpdateAsync(id, dto, ct) ? NoContent() : NotFound();
-           
+
+            return await _clinicService.UpdateAsync(id, dto, ct) ? NoContent() : NotFound();
+
         }
 
         [HttpDelete("{id:int}")]

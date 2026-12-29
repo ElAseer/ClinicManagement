@@ -5,10 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ClinicManagement.Controllers
 {
-    //[Route("api/[controller]")]
-    [Route("api/doctors")]
-    [ApiController]
-    public class DoctorController : ControllerBase
+    
+    public class DoctorController : ApiBaseController
     {
         private readonly IDoctorService _doctorService;
 

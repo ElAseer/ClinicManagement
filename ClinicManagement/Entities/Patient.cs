@@ -14,5 +14,7 @@ namespace ClinicManagement.Entities
         public DateOnly DateOfBirth { get; set; }
 
         public Gender Gender { get; set; }
+
+        public ICollection<Appointment> Appointments { get; set; } = [];
     }
 }

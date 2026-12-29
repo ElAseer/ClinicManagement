@@ -2,6 +2,7 @@
 using ClinicManagement.DTOs.Patients;
 using ClinicManagement.Entities;
 using ClinicManagement.Exeptions;
+using ClinicManagement.Repository.Classes;
 using ClinicManagement.Repository.Interfaces;
 using ClinicManagement.Services.Interfaces;
 
@@ -11,11 +12,13 @@ namespace ClinicManagement.Services.Classes
     {
         private readonly IGenaricRepository<Patient> _patientRepository;
         private readonly IMapper _mapper;
+        private readonly IAppointmentRepository _appointmentRepository;
 
-        public PatientService(IGenaricRepository<Patient> patientRepository ,IMapper mapper)
+        public PatientService(IGenaricRepository<Patient> patientRepository ,IMapper mapper ,IAppointmentRepository appointmentRepository)
         {
             _patientRepository = patientRepository;
             _mapper = mapper;
+            _appointmentRepository = appointmentRepository;
         }
 
         public async Task<IEnumerable<PatientDto>> GetAllAsync(CancellationToken ct = default)
@@ -68,6 +71,10 @@ namespace ClinicManagement.Services.Classes
             var patient = await _patientRepository.GetById(id, ct);
 
             if (patient is null) return false;
+
+            // Checking for the existence of appointments for the patient
+            if (await _appointmentRepository.AnyAsync(a => a.PatientId == id, ct))
+                throw new ConflictException("Cannot delete a patient with existing appointments.");
 
             await _patientRepository.DeleteAsync(patient, ct);
 

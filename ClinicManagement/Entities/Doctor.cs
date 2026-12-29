@@ -21,8 +21,8 @@ namespace ClinicManagement.Entities
         // Navigation Property
         public Clinic Clinic { get; set; } = null!;
 
-     
-       
+        public ICollection<Appointment> Appointments { get; set; } = [];
+
     }
 
 
